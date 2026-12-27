@@ -1,6 +1,6 @@
 # Vigilance Browser Extension
 
-Open-source Chrome and Edge Manifest V3 extension that displays Vigilance package verdicts on supported public registries. Built by **Phended Security Inc.**
+Open-source Chrome and Edge Manifest V3 extension that displays Vigilance package verdicts on supported public registries. Built by **Phended Security Inc.** Learn more at [vigihq.com/extension](https://vigihq.com/extension).
 
 ## Supported Sites
 

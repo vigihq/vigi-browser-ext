@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Vigilance Package Guard",
+  "version": "0.1.0",
+  "description": "Shows Vigilance supply-chain verdict badges on npm, PyPI, Go, and Hugging Face pages.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "host_permissions": [
+    "https://check.vigihq.com/v1/badge*"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.npmjs.com/*",
+        "https://pypi.org/*",
+        "https://pkg.go.dev/*",
+        "https://huggingface.co/*"
+      ],
+      "js": [
+        "src/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; connect-src https://check.vigihq.com;"
+  }
+}

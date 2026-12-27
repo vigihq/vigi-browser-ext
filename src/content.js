@@ -47,10 +47,25 @@
     return null;
   }
 
+  function isChallengePage() {
+    if (document.querySelector("#challenge-running, #turnstile-wrapper, .cf-turnstile")) return true;
+    const h1Text = (document.querySelector("h1")?.textContent || "").trim().toLowerCase();
+    return h1Text === "www.npmjs.com";
+  }
+
+  function pick(sels) {
+    for (const s of sels) {
+      const el = document.querySelector(s);
+      if (el) return el;
+    }
+    return null;
+  }
+
   function findAnchor(eco) {
-    if (eco === "pypi") return document.querySelector("h1.project-header__name, .project-header, main h1, h1");
-    if (eco === "go") return document.querySelector(".go-Main-headerTitle, h1.UnitHeader-titleHeading, main h1, h1");
-    return document.querySelector("main h1, header h1, h1");
+    if (eco === "npm") return pick(["#top h1", "main h1", "h1"]);
+    if (eco === "pypi") return pick([".project-header__pip-instructions", ".package-header__pip-instructions", "h1.package-header__name", "h1.project-header__name", "main h1", "h1"]);
+    if (eco === "go") return pick([".go-Main-headerTitle", "h1.UnitHeader-titleHeading", "main h1", "h1"]);
+    return pick(["main h1", "header h1", "h1"]);
   }
 
   function vMarkSvg() {
@@ -91,7 +106,7 @@
 
     const style = document.createElement("style");
     style.textContent = `
-      :host { display: block; margin: 10px 0 12px; font-family: system-ui, -apple-system, 'Inter', sans-serif; }
+      :host { display: block; margin: 16px 0 14px; font-family: system-ui, -apple-system, 'Inter', sans-serif; }
       .vg-bar { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px;
         background: #0D0B11; color: #F4F2F7; border: 1px solid #2F2C34; border-left: 3px solid #BCE455;
         border-radius: 6px; padding: 7px 12px; font-size: 13px; line-height: 1.3; }
@@ -162,7 +177,7 @@
   async function refresh() {
     const target = parseTarget(location.href);
     const key = target ? `${target.eco}:${target.name}@${target.version}` : "";
-    if (!target) {
+    if (!target || isChallengePage()) {
       document.getElementById(HOST_ID)?.remove();
       lastKey = "";
       return;

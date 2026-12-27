@@ -189,12 +189,16 @@ async function testRealMV3Extension() {
         const link = sr.querySelector(".vg-link");
         const note = sr.querySelector(".vg-note");
         const meta = sr.querySelector(".vg-meta");
+        const hcs = getComputedStyle(host);
         const cs = getComputedStyle(bar);
         return {
           statusText: status.textContent,
           href: link ? link.href : "",
           noteText: note ? note.textContent : "",
           metaText: meta ? meta.textContent : "",
+          parentClass: host.parentElement ? host.parentElement.className : "",
+          prevSiblingClass: host.previousElementSibling ? host.previousElementSibling.className : "",
+          hostMargin: `${hcs.marginTop} ${hcs.marginBottom}`,
           bgColor: cs.backgroundColor,
           borderLeftColor: cs.borderLeftColor,
           boxShadow: cs.boxShadow,
@@ -205,6 +209,7 @@ async function testRealMV3Extension() {
 
       assert.ok(pillData.statusText.includes(wantLabel), `${fixtureFile}: expected ${wantLabel}, got ${pillData.statusText}`);
       assert.equal(pillData.href, wantHref);
+      assert.equal(pillData.hostMargin, "16px 14px", "Top/bottom host margins must be 16px / 14px");
       assert.equal(pillData.bgColor, "rgb(13, 11, 17)", "Background must match Night #0D0B11");
       assert.equal(pillData.borderLeftColor, "rgb(188, 228, 85)", "Left rule must match Hazard Lime #BCE455");
       assert.equal(pillData.boxShadow, "none", "Zero box-shadow glow");
@@ -213,11 +218,29 @@ async function testRealMV3Extension() {
       if (fixtureFile === "npm-lodash.html") {
         assert.equal(pillData.metaText, "v1.2.3 at 2026-12-27 01:00 UTC");
       }
+      if (fixtureFile === "pypi-requests.html") {
+        assert.equal(pillData.prevSiblingClass, "project-header__pip-instructions", "PyPI pill must sit directly under pip install line");
+      }
       if (fixtureFile === "go-x-text.html") {
         assert.ok(pillData.noteText.includes("<img src=x onerror="), "XSS payload must render strictly as text");
       }
       await page.close();
     }
+
+    // Verify Cloudflare challenge interstitial on npmjs.com does NOT inject pill or call /v1/badge
+    const cfPage = await context.newPage();
+    await cfPage.route("https://www.npmjs.com/package/cf-blocked-pkg", async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: "text/html",
+        body: "<!doctype html><html><body><h1>www.npmjs.com</h1><div id='challenge-running'></div><div class='cf-turnstile'></div></body></html>"
+      });
+    });
+    await cfPage.goto("https://www.npmjs.com/package/cf-blocked-pkg", { waitUntil: "domcontentloaded" });
+    await cfPage.waitForTimeout(300);
+    const hasCfHost = await cfPage.evaluate(() => Boolean(document.getElementById("vigilance-verdict-host")));
+    assert.equal(hasCfHost, false, "Cloudflare challenge page must never inject pill");
+    await cfPage.close();
 
     // Verify SPA navigation on Hugging Face without page reload
     const spaPage = await context.newPage();

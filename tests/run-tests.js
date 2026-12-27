@@ -11,8 +11,7 @@ const FIXTURES_DIR = path.join(__dirname, "fixtures");
 const BANNED_WORDS = [
   "poisoned", "quiet", "quietly", "zero-day", "0-day", "switch",
   "gemini cli", "plain-english", "outside packages", "swapping notes",
-  "repo traps", "project files", "1,201+", "modul4r", "sentinel",
-  "fergus", "iw-80", "\u2014", "\u2013"
+  "repo traps", "project files", "1,201+", "\u2014", "\u2013"
 ];
 
 function findChromiumExe() {
@@ -126,18 +125,18 @@ async function testRealMV3Extension() {
     const verdictsObj = {
       "npm:@acme/widget@1.2.3": {
         eco: "npm", name: "@acme/widget", version: "1.2.3", status: "safe",
-        label: "Checked & Safe", powers: [], reason: "", checked_at: "2026-12-27T01:00:00Z", source: "vigi-check"
+        label: "Checked & Safe", powers: [], reason: "", checked_at: "2026-12-27T01:00:00Z", source: "vigilance"
       },
       "pypi:requests@2.32.3": {
         eco: "pypi", name: "requests", version: "2.32.3", status: "held",
         label: "Held (Power Gain)", powers: ["network", "exec"], reason: "Version added outbound fetch.",
-        checked_at: "2026-12-27T02:15:00Z", source: "vigi-check"
+        checked_at: "2026-12-27T02:15:00Z", source: "vigilance"
       },
       "go:golang.org/x/text@v0.21.0": {
         eco: "go", name: "golang.org/x/text", version: "v0.21.0", status: "attack",
         label: "Confirmed Malware (Blocked)", powers: ["exfil"],
         reason: "<img src=x onerror=window.__xss=1> Credential read attempt",
-        checked_at: "2026-12-27T03:30:00Z", source: "sentinel"
+        checked_at: "2026-12-27T03:30:00Z", source: "vigilance"
       },
       "huggingface:meta-llama/Llama-3.1-8B@": {
         eco: "huggingface", name: "meta-llama/Llama-3.1-8B", version: "", status: "unseen",

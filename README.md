@@ -16,7 +16,7 @@ The badge renders inside an isolated Shadow DOM container using Vigilance Optica
 - `✓ Checked & Safe` (`#5491DC`) -> links to `https://vigihq.com/free`
 - `? Held (Power Gain)` (`#CA8905`) -> links to `https://vigihq.com/attacks`
 - `✕ Confirmed Malware (Blocked)` (`#F1443E`) -> links to `https://vigihq.com/attacks`
-- `• Unseen` (`#BFBCC3`) -> links to `https://vigihq.com/free`
+- `• Not yet scanned` (`#BFBCC3`) -> links to `https://vigihq.com/free`
 
 ## Privacy and Permissions
 

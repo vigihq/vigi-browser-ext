@@ -141,7 +141,7 @@ async function testRealMV3Extension() {
       },
       "huggingface:meta-llama/Llama-3.1-8B@": {
         eco: "huggingface", name: "meta-llama/Llama-3.1-8B", version: "", status: "unseen",
-        label: "Unseen", powers: [], reason: "", checked_at: "", source: "none"
+        label: "Not yet scanned", powers: [], reason: "", checked_at: "", source: "none"
       }
     };
 
@@ -154,7 +154,7 @@ async function testRealMV3Extension() {
         const u = new URL(typeof input === "string" ? input : input.url);
         const key = `${u.searchParams.get("eco")}:${u.searchParams.get("name")}@${u.searchParams.get("version") || ""}`;
         globalThis.__vgCalls.push(key);
-        const payload = mapObj[key] || { status: "unseen", label: "Unseen", powers: [], reason: "", checked_at: "", source: "none" };
+        const payload = mapObj[key] || { status: "unseen", label: "Not yet scanned", powers: [], reason: "", checked_at: "", source: "none" };
         return new Response(JSON.stringify(payload), { status: 200, headers: { "content-type": "application/json" } });
       };
     }, verdictsObj);
@@ -163,7 +163,7 @@ async function testRealMV3Extension() {
       ["https://www.npmjs.com/package/@acme/widget/v/1.2.3", "npm-lodash.html", "Checked & Safe", "https://vigihq.com/free"],
       ["https://pypi.org/project/requests/2.32.3/", "pypi-requests.html", "Held (Power Gain)", "https://vigihq.com/attacks"],
       ["https://pkg.go.dev/golang.org/x/text@v0.21.0", "go-x-text.html", "Confirmed Malware (Blocked)", "https://vigihq.com/attacks"],
-      ["https://huggingface.co/meta-llama/Llama-3.1-8B", "hf-llama.html", "Unseen", "https://vigihq.com/free"]
+      ["https://huggingface.co/meta-llama/Llama-3.1-8B", "hf-llama.html", "Not yet scanned", "https://vigihq.com/free"]
     ];
 
     for (const [pageUrl, fixtureFile, wantLabel, wantHref] of fixtures) {

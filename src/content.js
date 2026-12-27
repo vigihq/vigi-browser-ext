@@ -10,7 +10,7 @@
     safe:   { icon: "\u2713", label: "Checked & Safe", fg: "#5491DC", bg: "#0E1C2E", href: "https://vigihq.com/free", cta: "Protect team" },
     held:   { icon: "?", label: "Held (Power Gain)", fg: "#CA8905", bg: "#271904", href: "https://vigihq.com/attacks", cta: "View advisories" },
     attack: { icon: "\u2715", label: "Confirmed Malware (Blocked)", fg: "#F1443E", bg: "#2E1310", href: "https://vigihq.com/attacks", cta: "View advisories" },
-    unseen: { icon: "\u2022", label: "Unseen", fg: "#BFBCC3", bg: "#18161D", href: "https://vigihq.com/free", cta: "Get Vigilance" }
+    unseen: { icon: "\u2022", label: "Not yet scanned", fg: "#BFBCC3", bg: "#18161D", href: "https://vigihq.com/free", cta: "Get Vigilance" }
   };
 
   function parseTarget(href) {

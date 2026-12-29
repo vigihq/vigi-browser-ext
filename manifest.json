@@ -1,7 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Vigilance Package Guard",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "homepage_url": "https://vigihq.com/extension",
   "description": "Shows Vigilance supply-chain verdict badges on npm, PyPI, Go, and Hugging Face pages.",
   "icons": {
     "16": "icons/icon16.png",

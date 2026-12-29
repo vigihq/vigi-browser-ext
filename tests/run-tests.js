@@ -129,7 +129,7 @@ async function testRealMV3Extension() {
       },
       "pypi:requests@2.32.3": {
         eco: "pypi", name: "requests", version: "2.32.3", status: "held",
-        label: "Held (Power Gain)", powers: ["network", "exec"], reason: "Version added outbound fetch.",
+        label: "Held (Power Gain)", powers: ["network", "exec"], reason: "gained_power",
         checked_at: "2026-12-27T02:15:00Z", source: "vigilance"
       },
       "go:golang.org/x/text@v0.21.0": {
@@ -159,10 +159,10 @@ async function testRealMV3Extension() {
     }, verdictsObj);
 
     const fixtures = [
-      ["https://www.npmjs.com/package/@acme/widget/v/1.2.3", "npm-lodash.html", "Checked & Safe", "https://vigihq.com/free"],
+      ["https://www.npmjs.com/package/@acme/widget/v/1.2.3", "npm-lodash.html", "Checked & Safe", "https://vigihq.com/download#do-it-yourself"],
       ["https://pypi.org/project/requests/2.32.3/", "pypi-requests.html", "Held (Power Gain)", "https://vigihq.com/attacks"],
       ["https://pkg.go.dev/golang.org/x/text@v0.21.0", "go-x-text.html", "Confirmed Malware (Blocked)", "https://vigihq.com/attacks"],
-      ["https://huggingface.co/meta-llama/Llama-3.1-8B", "hf-llama.html", "Not yet scanned", "https://vigihq.com/free"]
+      ["https://huggingface.co/meta-llama/Llama-3.1-8B", "hf-llama.html", "Not yet scanned", "https://vigihq.com/download#do-it-yourself"]
     ];
 
     for (const [pageUrl, fixtureFile, wantLabel, wantHref] of fixtures) {
@@ -208,6 +208,9 @@ async function testRealMV3Extension() {
 
       assert.ok(pillData.statusText.includes(wantLabel), `${fixtureFile}: expected ${wantLabel}, got ${pillData.statusText}`);
       assert.equal(pillData.href, wantHref);
+      if (fixtureFile === "pypi-requests.html") {
+        assert.equal(pillData.noteText, "Powers: network, exec", "Generic reason 'gained_power' must fall through to Powers list");
+      }
       assert.equal(pillData.hostMargin, "16px 14px", "Top/bottom host margins must be 16px / 14px");
       assert.equal(pillData.bgColor, "rgb(13, 11, 17)", "Background must match Night #0D0B11");
       assert.equal(pillData.borderLeftColor, "rgb(188, 228, 85)", "Left rule must match Hazard Lime #BCE455");

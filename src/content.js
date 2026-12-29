@@ -6,11 +6,12 @@
     "collections", "posts", "oauth", "api", "new", "welcome", "assets"
   ]);
   const GO_SKIP = new Set(["", "std", "search", "about", "license-policy", "badge", "vuln", "files"]);
+  const GENERIC_REASONS = new Set(["confirmed", "gained_power"]);
   const STATUS_META = {
-    safe:   { icon: "\u2713", label: "Checked & Safe", fg: "#5491DC", bg: "#0E1C2E", href: "https://vigihq.com/free", cta: "Protect team" },
+    safe:   { icon: "\u2713", label: "Checked & Safe", fg: "#5491DC", bg: "#0E1C2E", href: "https://vigihq.com/download#do-it-yourself", cta: "Protect team" },
     held:   { icon: "?", label: "Held (Power Gain)", fg: "#CA8905", bg: "#271904", href: "https://vigihq.com/attacks", cta: "View advisories" },
     attack: { icon: "\u2715", label: "Confirmed Malware (Blocked)", fg: "#F1443E", bg: "#2E1310", href: "https://vigihq.com/attacks", cta: "View advisories" },
-    unseen: { icon: "\u2022", label: "Not yet scanned", fg: "#BFBCC3", bg: "#18161D", href: "https://vigihq.com/free", cta: "Get Vigilance" }
+    unseen: { icon: "\u2022", label: "Not yet scanned", fg: "#BFBCC3", bg: "#18161D", href: "https://vigihq.com/download#do-it-yourself", cta: "Get Vigilance" }
   };
 
   function parseTarget(href) {
@@ -151,7 +152,9 @@
       bar.append(mEl);
     }
 
-    const detail = verdict.reason || (Array.isArray(verdict.powers) && verdict.powers.length ? `Powers: ${verdict.powers.join(", ")}` : "");
+    const rawReason = typeof verdict.reason === "string" ? verdict.reason.trim() : "";
+    const powersText = Array.isArray(verdict.powers) && verdict.powers.length ? `Powers: ${verdict.powers.join(", ")}` : "";
+    const detail = (rawReason && !GENERIC_REASONS.has(rawReason.toLowerCase())) ? rawReason : powersText;
     if (detail) {
       const note = document.createElement("span");
       note.className = "vg-note";
